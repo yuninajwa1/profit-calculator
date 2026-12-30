@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Calculator | Business Game</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef2ff;
+    color: #1e293b;
+    padding: 30px 18px;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #172554, #4f46e5, #7c3aed);
+    color: white;
+    padding: 38px 25px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px #312e8140;
+}
+
+.header .tag {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #e0e7ff;
+    line-height: 1.6;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px #1e293b0d;
+    border: 1px solid #e0e7ff;
+}
+
+.section-title {
+    font-size: 21px;
+    color: #312e81;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.game-card {
+    background: white;
+    padding: 27px;
+    border-radius: 20px;
+    border: 2px solid #c7d2fe;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px #312e8112;
+}
+
+.game-title {
+    color: #312e81;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.attempt-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 23px 0 10px;
+    font-weight: bold;
+    color: #4f46e5;
+    gap: 10px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #e0e7ff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f46e5, #a855f7);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 2px solid #c7d2fe;
+    border-radius: 12px;
+    font-size: 17px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #7c3aed44;
+}
+
+.calculate-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result-heading {
+    margin-top: 27px;
+    margin-bottom: 14px;
+    color: #312e81;
+    font-size: 18px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.result-box {
+    background: #eef2ff;
+    border-radius: 14px;
+    padding: 17px 10px;
+    text-align: center;
+    border: 1px solid #c7d2fe;
+}
+
+.result-box p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.result-box h3 {
+    color: #4338ca;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.result-box.profit {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.result-box.profit h3 {
+    color: #15803d;
+}
+
+.message {
+    margin-top: 15px;
+    background: #f5f3ff;
+    padding: 14px;
+    border-radius: 10px;
+    color: #5b21b6;
+    line-height: 1.6;
+}
+
+.history-list {
+    margin-top: 15px;
+    line-height: 2;
+    color: #475569;
+}
+
+.history-item {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.final-card {
+    display: none;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 2px solid #86efac;
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 22px;
+}
+
+.final-card h2 {
+    color: #166534;
+    margin-bottom: 15px;
+}
+
+.final-profit {
+    font-size: 32px;
+    font-weight: bold;
+    color: #15803d;
+    margin: 12px 0;
+}
+
+.restart-btn {
+    background: #166534;
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.formula-box {
+    background: #f5f3ff;
+    border-left: 5px solid #8b5cf6;
+    border-radius: 10px;
+    padding: 17px;
+    margin: 13px 0;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.variable-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e2e8f0;
+    line-height: 1.7;
+}
+
+.variable-item strong {
+    color: #4f46e5;
+}
+
+ul, ol {
+    padding-left: 22px;
+    line-height: 2;
+    color: #475569;
+}
+
+.example {
+    background: #eff6ff;
+    border-radius: 12px;
+    padding: 17px;
+    line-height: 1.9;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .header {
+        padding: 28px 17px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .card, .game-card {
+        padding: 19px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    .calculate-btn {
+        width: 100%;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-box h3 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <span class="tag">BUSINESS MATHEMATICS GAME</span>
+        <h1>Profit Calculator</h1>
+        <p>Finding the Highest Profit</p>
+        <p>Make smart pricing decisions and discover the most profitable selling price!</p>
+    </header>
+
+    <section class="card">
+        <h2 class="section-title">About the Game</h2>
+        <p class="description">
+            Welcome to Profit Calculator! You are a small business owner
+            who wants to find the most profitable selling price for your product.
+            Test three different selling prices, calculate the estimated quantity
+            sold and discover which price gives you the highest profit.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">How to Play</h2>
+        <ol>
+            <li>Enter a selling price between RM0.80 and RM5.00.</li>
+            <li>Click the Calculate Profit button.</li>
+            <li>The calculator will calculate Q and Profit.</li>
+            <li>Repeat the process for three attempts.</li>
+            <li>Compare the results to find the highest profit.</li>
+        </ol>
+    </section>
+
+    <section class="game-card">
+        <h2 class="game-title">Profit Calculator Game</h2>
+        <p class="description">Enter your product selling price below.</p>
+
+        <div class="attempt-info">
+            <span id="attempt">Attempt 1 of 3</span>
+            <span id="progressText">0% Completed</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <label for="price">Selling Price (P) - RM</label>
+        <div class="input-area">
+            <input
+                type="number"
+                id="price"
+                min="0.80"
+                max="5"
+                step="0.01"
+                placeholder="Enter price (e.g. 2.00)"
+            >
+            <button class="calculate-btn" id="calculateBtn" onclick="calculateProfit()">
+                Calculate Profit
+            </button>
+        </div>
+
+        <h3 class="result-heading">Calculation Results</h3>
+        <div class="result-grid">
+            <div class="result-box">
+                <p>Selling Price (P)</p>
+                <h3 id="priceResult">RM0.00</h3>
+            </div>
+            <div class="result-box">
+                <p>Quantity (Q)</p>
+                <h3 id="quantityResult">0 units</h3>
+            </div>
+            <div class="result-box profit">
+                <p>Profit</p>
+                <h3 id="profitResult">RM0.00</h3>
+            </div>
+        </div>
+
+        <div class="message" id="message">
+            Your calculation results will appear here.
+        </div>
+
+        <h3 class="result-heading">Attempt History</h3>
+        <div class="history-list" id="history">No attempts yet.</div>
+
+        <div class="final-card" id="finalResult">
+            <h2>Congratulations! Game Completed!</h2>
+            <p>Your highest profit is:</p>
+            <div class="final-profit" id="highest">RM0.00</div>
+            <p id="bestPrice"></p>
+            <button class="restart-btn" onclick="restartGame()">Restart Game</button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Formula &amp; Variables</h2>
+        <h3>1. Variables Used</h3>
+        <div class="variable-item">
+            <strong>P – Selling Price</strong><br>
+            The price at which one product is sold.
+        </div>
+        <div class="variable-item">
+            <strong>Q – Estimated Quantity Sold</strong><br>
+            The estimated number of products sold based on the selling price.
+        </div>
+        <div class="variable-item">
+            <strong>Profit – Total Profit</strong><br>
+            The amount of profit after deducting product costs and fixed costs.
+        </div>
+        <div class="variable-item">
+            <strong>Highest Profit</strong><br>
+            The highest profit obtained from the three attempts.
+        </div>
+
+        <br>
+        <h3>2. Formulas Used</h3>
+        <div class="formula-box">
+            <strong>Estimated Quantity Sold (Q)</strong><br>
+            Q = 100 - (20 × P)
+        </div>
+        <div class="formula-box">
+            <strong>Profit</strong><br>
+            Profit = ((P - 0.80) × Q) - 50
+        </div>
+
+        <h3>3. Explanation of Formula</h3>
+        <ul>
+            <li><strong>RM0.80:</strong> Cost of producing one product.</li>
+            <li><strong>RM50:</strong> Fixed cost.</li>
+            <li><strong>100:</strong> Starting quantity in the estimation formula.</li>
+            <li><strong>20:</strong> Reduction factor used in the quantity formula.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Example Calculation</h2>
+        <p class="description">
+            Let's calculate the profit when the selling price (P) is RM2.00.
+        </p>
+        <div class="example">
+            <strong>Step 1: Calculate Q</strong><br>
+            Q = 100 - (20 × 2)<br>
+            Q = 100 - 40<br>
+            <strong>Q = 60 units</strong>
+        </div>
+        <div class="example">
+            <strong>Step 2: Calculate Profit</strong><br>
+            Profit = ((P - 0.80) × Q) - 50<br>
+            Profit = ((2.00 - 0.80) × 60) - 50<br>
+            Profit = (1.20 × 60) - 50<br>
+            Profit = 72 - 50<br>
+            <strong>Profit = RM22.00</strong>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="section-title">Learning Objectives</h2>
+        <ul>
+            <li>Understand the relationship between selling price and estimated quantity sold.</li>
+            <li>Learn how to calculate business profit using mathematical formulas.</li>
+            <li>Improve decision-making and problem-solving skills.</li>
+            <li>Identify the selling price that produces the highest profit.</li>
+        </ul>
+    </section>
+
+    <footer>
+        Created using HTML, CSS and JavaScript for educational purposes.
+        <br>Profit Calculator - Finding the Highest Profit
+    </footer>
+</div>
+
+<script>
+let attempt = 1;
+let highestProfit = -Infinity;
+let bestPrice = 0;
+let history = [];
+
+function calculateProfit() {
+    const priceInput = document.getElementById("price");
+    const p = Number(priceInput.value);
+
+    if (
+        priceInput.value === "" ||
+        !Number.isFinite(p) ||
+        p < 0.80 ||
+        p > 5
+    ) {
+        alert("Please enter a selling price between RM0.80 and RM5.00.");
+        return;
+    }
+
+    const q = 100 - (20 * p);
+    const profit = ((p - 0.80) * q) - 50;
+
+    if (profit > highestProfit) {
+        highestProfit = profit;
+        bestPrice = p;
+    }
+
+    history.push({
+        price: p,
+        quantity: q,
+        profit: profit
+    });
+
+    document.getElementById("priceResult").innerText = "RM" + p.toFixed(2);
+    document.getElementById("quantityResult").innerText = q.toFixed(2) + " units";
+    document.getElementById("profitResult").innerText = "RM" + profit.toFixed(2);
+    document.getElementById("message").innerText =
+        "Great! Your profit for this attempt is RM" + profit.toFixed(2) + ".";
+
+    document.getElementById("history").innerHTML =
+        history.map((item, index) =>
+            `<div class="history-item">
+                <strong>Attempt ${index + 1}</strong><br>
+                Selling Price: RM${item.price.toFixed(2)}<br>
+                Estimated Quantity: ${item.quantity.toFixed(2)} units<br>
+                Profit: RM${item.profit.toFixed(2)}
+            </div>`
+        ).join("");
+
+    document.getElementById("progressBar").style.width = (attempt / 3 * 100) + "%";
+    document.getElementById("progressText").innerText =
+        Math.round(attempt / 3 * 100) + "% Completed";
+
+    priceInput.value = "";
+
+    if (attempt < 3) {
+        attempt++;
+        document.getElementById("attempt").innerText = "Attempt " + attempt + " of 3";
+    } else {
+        document.getElementById("attempt").innerText = "All 3 attempts completed";
+        document.getElementById("calculateBtn").disabled = true;
+        document.getElementById("finalResult").style.display = "block";
+        document.getElementById("highest").innerText = "RM" + highestProfit.toFixed(2);
+        document.getElementById("bestPrice").innerText =
+            "Best Selling Price: RM" + bestPrice.toFixed(2);
+        document.getElementById("message").innerText =
+            "All attempts completed! Check your highest profit below.";
+    }
+}
+
+function restartGame() {
+    attempt = 1;
+    highestProfit = -Infinity;
+    bestPrice = 0;
+    history = [];
+
+    document.getElementById("attempt").innerText = "Attempt 1 of 3";
+    document.getElementById("progressText").innerText = "0% Completed";
+    document.getElementById("progressBar").style.width = "0%";
+    document.getElementById("priceResult").innerText = "RM0.00";
+    document.getElementById("quantityResult").innerText = "0 units";
+    document.getElementById("profitResult").innerText = "RM0.00";
+    document.getElementById("message").innerText =
+        "Your calculation results will appear here.";
+    document.getElementById("history").innerText = "No attempts yet.";
+    document.getElementById("finalResult").style.display = "none";
+    document.getElementById("calculateBtn").disabled = false;
+    document.getElementById("price").value = "";
+}
+</script>
+</body>
+</html>
